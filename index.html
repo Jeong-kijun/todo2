@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 할 일</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Todo Planner</p>
+        <h1>오늘의 할 일</h1>
+        <p class="date-label" id="todayLabel"></p>
+      </div>
+      <button class="primary-button" id="openModalButton" type="button">
+        <span aria-hidden="true">+</span>
+        새 할 일 추가
+      </button>
+    </header>
+
+    <main>
+      <section class="today-section" aria-labelledby="todayHeading">
+        <div class="section-heading">
+          <h2 id="todayHeading">오늘 해야 할 일</h2>
+          <span class="count-badge" id="todayCount">0개</span>
+        </div>
+
+        <div class="today-view">
+          <div class="todo-list featured-list" id="todayTodoList"></div>
+          <p class="empty-state" id="todayEmpty">오늘 날짜로 등록된 할 일이 없습니다.</p>
+        </div>
+      </section>
+
+      <div class="view-toggle view-toggle-between" role="group" aria-label="전체 할 일 보기 방식">
+        <button class="toggle-button is-active" id="listViewButton" type="button" aria-pressed="true">
+          목록으로 보기
+        </button>
+        <button class="toggle-button" id="calendarViewButton" type="button" aria-pressed="false">
+          달력으로 보기
+        </button>
+      </div>
+
+      <section class="all-section" id="listViewPanel" aria-labelledby="allHeading">
+        <div class="section-heading">
+          <h2 id="allHeading">전체 할 일 목록</h2>
+          <span class="count-badge neutral" id="allCount">0개</span>
+        </div>
+        <div class="todo-list" id="allTodoList"></div>
+        <p class="empty-state" id="allEmpty">아직 등록된 할 일이 없습니다. 새 할 일을 추가해 보세요.</p>
+      </section>
+
+      <section class="all-section is-hidden" id="calendarViewPanel" aria-labelledby="calendarHeading">
+        <div class="section-heading">
+          <h2 id="calendarHeading">전체 할 일 달력</h2>
+          <span class="count-badge neutral">날짜별 보기</span>
+        </div>
+        <div class="calendar" aria-label="전체 할 일 달력">
+          <div class="calendar-header">
+            <button class="calendar-nav" id="prevMonthButton" type="button" aria-label="이전 달">‹</button>
+            <h3 id="calendarTitle"></h3>
+            <button class="calendar-nav" id="nextMonthButton" type="button" aria-label="다음 달">›</button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>일</span>
+            <span>월</span>
+            <span>화</span>
+            <span>수</span>
+            <span>목</span>
+            <span>금</span>
+            <span>토</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="todoModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">새로운 할 일 추가</h2>
+        <button class="icon-button" id="closeModalButton" type="button" aria-label="닫기">×</button>
+      </div>
+
+      <form id="todoForm" novalidate>
+        <label for="todoTitle">할 일 제목</label>
+        <input id="todoTitle" name="todoTitle" type="text" placeholder="예: 프로젝트 기획 정리" required>
+
+        <label for="todoDetail">상세 내용</label>
+        <textarea id="todoDetail" name="todoDetail" rows="4" placeholder="할 일에 대한 세부 내용을 입력하세요."></textarea>
+
+        <label for="todoDate">날짜</label>
+        <input id="todoDate" name="todoDate" type="date" required>
+
+        <label for="todoTime">시간</label>
+        <input id="todoTime" name="todoTime" type="time" required>
+
+        <p class="form-error" id="formError" role="alert"></p>
+
+        <div class="modal-actions">
+          <button class="secondary-button" id="cancelButton" type="button">취소</button>
+          <button class="primary-button" id="submitButton" type="submit">추가하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
